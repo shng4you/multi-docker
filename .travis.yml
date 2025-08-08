@@ -11,3 +11,10 @@ after_success:
   - docker build -t shang/multi-nginx ./nginx
   - docker build -t shang/multi-server ./server
   - docker build -t shang/multi-worker ./worker
+  - echo "$DOCKER_PASSWORD" | docker login -u "$DOCKER_ID" --password-stdin
+  - docker push shang/multi-client
+  - docker push shang/multi-nginx
+  - docker push shang/multi-server
+  - docker push shang/multi-worker
+
+  
